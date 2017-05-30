@@ -29,7 +29,7 @@ Reading a txt file and processing it as RDD's
 
 
 
-val input = sc.textFile("/haas/ale/ale_dev3/data/input/homeloans/test/input/test.txt")
+val input = sc.textFile("/<hdfs_path>/test.txt")
 val flat = input.map(line => line.split("\\|"))
 val test1=flat.filter(row => row(4).trim.toInt > 1000).map(r => r(4))
 test1.collect()
